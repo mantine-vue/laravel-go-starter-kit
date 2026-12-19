@@ -1,0 +1,42 @@
+{
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"npm run dev:server\" \"npm run dev:queue\" \"npm run dev:vite\"",
+        "dev:server": "go run github.com/air-verse/air@v1.67.4",
+        "dev:queue": "go run github.com/air-verse/air@v1.67.4 -tmp_dir storage/framework/air-queue -build.args_bin queue:work",
+        "dev:vite": "vp dev",
+        "build": "vp build",
+        "types:check": "vue-tsc --noEmit",
+        "check": "vp check",
+        "check:fix": "vp check --fix"
+    },
+    "dependencies": {
+        "@inertiajs/vite": "^3.12.0",
+        "@inertiajs/vue3": "^3.12.0",
+        "@mantine-vue/core": "^3.11.0",
+        "@mantine-vue/hooks": "^3.11.0",
+        "@mantine-vue/notifications": "^3.11.0",
+        "@tabler/icons-vue": "^3.60.0",
+        "vue": "^3.5.13"
+    },
+    "devDependencies": {
+        "@types/node": "^22.13.5",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "concurrently": "^10.0.6",
+        "laravel-vite-plugin": "^3.2.1",
+        "postcss": "^8.5.6",
+        "postcss-preset-mantine": "^1.18.0",
+        "postcss-simple-vars": "^7.0.1",
+        "typescript": "^5.9.3",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+        "vite-plus": "1.8.0",
+        "vue-tsc": "^3.3.13"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    },
+    "engines": {
+        "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
+    }
+}

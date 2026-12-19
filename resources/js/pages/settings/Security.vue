@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import { Form, Head } from '@inertiajs/vue3';
+import { Button, PasswordInput, Stack } from '@mantine-vue/core';
+import Heading from '@/components/Heading.vue';
+import { edit } from '@/routes/security';
+import { update } from '@/routes/user-password';
+
+type Props = {
+    passwordRules: string;
+};
+
+const props = defineProps<Props>();
+
+defineOptions({
+    layout: {
+        breadcrumbs: [
+            {
+                title: 'Security settings',
+                href: edit(),
+            },
+        ],
+    },
+});
+</script>
+
+<template>
+    <Head title="Security settings" />
+
+    <Stack gap="lg">
+        <Heading
+            variant="small"
+            title="Update password"
+            description="Ensure your account is using a long, random password to stay secure"
+        />
+
+        <Form
+            v-bind="update.form()"
+            :options="{
+                preserveScroll: true,
+            }"
+            reset-on-success
+            :reset-on-error="[
+                'password',
+                'password_confirmation',
+                'current_password',
+            ]"
+            v-slot="{ errors, processing }"
+        >
+            <Stack gap="md">
+                <PasswordInput
+                    id="current_password"
+                    name="current_password"
+                    label="Current password"
+                    placeholder="Current password"
+                    autocomplete="current-password"
+                    :error="errors.current_password"
+                />
+                <PasswordInput
+                    id="password"
+                    name="password"
+                    label="New password"
+                    placeholder="New password"
+                    autocomplete="new-password"
+                    :passwordrules="props.passwordRules"
+                    :error="errors.password"
+                />
+                <PasswordInput
+                    id="password_confirmation"
+                    name="password_confirmation"
+                    label="Confirm password"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    :passwordrules="props.passwordRules"
+                    :error="errors.password_confirmation"
+                />
+                <div>
+                    <Button
+                        type="submit"
+                        :loading="processing"
+                        data-test="update-password-button"
+                    >
+                        Save
+                    </Button>
+                </div>
+            </Stack>
+        </Form>
+    </Stack>
+</template>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-mantine-color-scheme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        {{/* Apply the saved appearance before the page paints, so dark mode doesn't flash. */}}
+        <script>
+            (function () {
+                var appearance = 'system';
+
+                try {
+                    appearance = localStorage.getItem('appearance') || appearance;
+                } catch (e) {}
+
+                if (appearance === 'system') {
+                    var match = document.cookie.match(/(?:^|; )appearance=([^;]*)/);
+                    appearance = match ? decodeURIComponent(match[1]) : appearance;
+                }
+
+                var dark = appearance === 'dark' ||
+                    (appearance === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+                document.documentElement.setAttribute('data-mantine-color-scheme', dark ? 'dark' : 'light');
+            })();
+        </script>
+
+        <style>
+            html[data-mantine-color-scheme='light'] { background-color: #ffffff; }
+            html[data-mantine-color-scheme='dark'] { background-color: #242424; }
+        </style>
+
+        <link rel="icon" href="/favicon.ico">
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600">
+        {{vite "resources/js/app.ts" (print "resources/js/pages/" .Component ".vue")}}
+        {{.Head}}
+    </head>
+    <body>
+        {{.Body}}
+    </body>
+</html>
