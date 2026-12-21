@@ -2,8 +2,9 @@
 
 A [Laravel for Go](https://laravel.com/go) application with a [Vue 3](https://vuejs.org/) frontend
 built on [Inertia](https://inertiajs.com) and [Mantine Vue](https://mantine-vue.dev/). It has the
-same pages and app shell as the [Laravel starter kit](../laravel-starter-kit), with the backend
-written in Go.
+same pages and app shell as the
+[Laravel starter kit](https://github.com/mantine-vue/laravel-starter-kit), with the backend written
+in Go.
 
 > [!NOTE]
 > Laravel for Go is in beta. This kit targets `go.laravel.com` v0.4.0.
