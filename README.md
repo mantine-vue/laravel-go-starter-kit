@@ -7,7 +7,7 @@ same pages and app shell as the
 in Go.
 
 > [!NOTE]
-> Laravel for Go is in beta. This kit targets `go.laravel.com` v0.4.0.
+> Laravel for Go is in beta. This kit targets `go.laravel.com` v0.5.0.
 
 ## Features
 
