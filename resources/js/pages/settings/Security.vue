@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { Form, Head } from '@inertiajs/vue3';
-import { Button, PasswordInput, Stack } from '@mantine-vue/core';
+import { Button, Divider, PasswordInput, Stack } from '@mantine-vue/core';
 import Heading from '@/components/Heading.vue';
+import type { Props as ManageTwoFactorProps } from '@/components/ManageTwoFactor.vue';
+import ManageTwoFactor from '@/components/ManageTwoFactor.vue';
 import { edit } from '@/routes/security';
 import { update } from '@/routes/user-password';
 
 type Props = {
     passwordRules: string;
-};
+} & ManageTwoFactorProps;
 
 const props = defineProps<Props>();
 
@@ -85,4 +87,7 @@ defineOptions({
             </Stack>
         </Form>
     </Stack>
+
+    <Divider />
+    <ManageTwoFactor :two-factor-enabled="twoFactorEnabled" />
 </template>

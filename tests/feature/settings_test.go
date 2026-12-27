@@ -3,7 +3,6 @@ package feature_test
 import (
 	"net/url"
 	"testing"
-	"time"
 
 	"go.laravel.com/db"
 
@@ -98,9 +97,8 @@ func TestUsersCanConfirmTheirPassword(t *testing.T) {
 func TestUsersCanUpdateTheirPassword(t *testing.T) {
 	client := tests.New(t)
 	user := client.Create(factories.User)
-	confirmed := map[string]any{"auth.password_confirmed_at": time.Now().Unix()}
 
-	client.ActingAs(&user).WithSession(confirmed).From("/settings/security").Put("/settings/password", url.Values{
+	client.ActingAs(&user).From("/settings/security").Put("/settings/password", url.Values{
 		"current_password":      {"password"},
 		"password":              {"new-password"},
 		"password_confirmation": {"new-password"},
